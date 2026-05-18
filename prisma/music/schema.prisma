@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+   output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MusicPlaylist {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  playlistName   String
+  favoriteArtist String
+  favoriteSong   String
+  genre          String
+  createdAt      DateTime @default(now())
+}
