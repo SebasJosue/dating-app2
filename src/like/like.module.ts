@@ -1,11 +1,14 @@
 import { Module } from '@nestjs/common';
-import { LikeService } from './like.service.js';
-import { LikeController } from './like.controller.js';
+
 import { PrismaModule } from '../prisma/prisma.module.js';
+
+import { LikeController } from './like.controller.js';
+
+import { LikeService } from './like.service.js';
 
 @Module({
   imports: [PrismaModule],
-  providers: [LikeService],
   controllers: [LikeController],
+  providers: [LikeService],
 })
 export class LikeModule {}

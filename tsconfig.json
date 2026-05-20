@@ -6,7 +6,6 @@
     "lib": ["ES2023"],
 
     "outDir": "./dist",
-    "rootDir": "./src",
 
     "resolvePackageJsonExports": true,
 
@@ -18,7 +17,7 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
 
-    "useDefineForClassFields": false, 
+    "useDefineForClassFields": false,
     "strictPropertyInitialization": false,
 
     "declaration": true,
@@ -31,8 +30,22 @@
 
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+
+    "types": ["node"]
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "test"]
+
+  "include": [
+    "src/**/*",
+
+    "*.config.ts",
+
+    "prisma/**/*.ts"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test"
+  ]
 }

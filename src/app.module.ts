@@ -6,6 +6,9 @@ import { UserModule } from './user/user.module.js';
 import { LikeModule } from './like/like.module.js';
 import { MatchModule } from './match/match.module.js';
 import { ChatModule } from './chat/chat.module.js';
+import { ProfileModule } from './profile/profile.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { MusicModule } from './music/music.module.js';
 
 @Module({
   imports: [
@@ -14,6 +17,9 @@ import { ChatModule } from './chat/chat.module.js';
     LikeModule,
     MatchModule,
     ChatModule,
+    ProfileModule,
+    AuthModule,
+    MusicModule,
   ],
   controllers: [AppController],
 })

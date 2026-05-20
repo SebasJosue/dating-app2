@@ -4,7 +4,9 @@ import {
   IsOptional,
   IsString,
   IsNumber,
+  MinLength,
 } from 'class-validator';
+
 import { Type } from 'class-transformer';
 
 export class CreateUserDto {
@@ -17,6 +19,10 @@ export class CreateUserDto {
 
   @IsEmail()
   email!: string;
+
+  @IsString()
+  @MinLength(6)
+  password!: string;
 
   @IsOptional()
   @IsString()

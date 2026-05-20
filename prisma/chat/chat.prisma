@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/generated/prisma/chat"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  content   String
+  senderId  Int
+  createdAt DateTime @default(now())
+}

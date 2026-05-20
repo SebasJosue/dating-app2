@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/generated/prisma/interactions"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LikeType {
+  LIKE
+  DISLIKE
+  SUPERLIKE
+}
+
+model Like {
+  id         Int       @id @default(autoincrement())
+  fromUserId Int
+  toUserId   Int
+  type       LikeType
+  createdAt  DateTime @default(now())
+}
+
+model Match {
+  id        Int      @id @default(autoincrement())
+  user1Id   Int
+  user2Id   Int
+  createdAt DateTime @default(now())
+}
