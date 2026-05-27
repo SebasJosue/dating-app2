@@ -893,6 +893,7 @@ export namespace Prisma {
     name: string | null
     age: number | null
     email: string | null
+    password: string | null
     createdAt: Date | null
   }
 
@@ -901,6 +902,7 @@ export namespace Prisma {
     name: string | null
     age: number | null
     email: string | null
+    password: string | null
     createdAt: Date | null
   }
 
@@ -909,6 +911,7 @@ export namespace Prisma {
     name: number
     age: number
     email: number
+    password: number
     createdAt: number
     _all: number
   }
@@ -929,6 +932,7 @@ export namespace Prisma {
     name?: true
     age?: true
     email?: true
+    password?: true
     createdAt?: true
   }
 
@@ -937,6 +941,7 @@ export namespace Prisma {
     name?: true
     age?: true
     email?: true
+    password?: true
     createdAt?: true
   }
 
@@ -945,6 +950,7 @@ export namespace Prisma {
     name?: true
     age?: true
     email?: true
+    password?: true
     createdAt?: true
     _all?: true
   }
@@ -1040,6 +1046,7 @@ export namespace Prisma {
     name: string
     age: number
     email: string
+    password: string
     createdAt: Date
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
@@ -1067,6 +1074,7 @@ export namespace Prisma {
     name?: boolean
     age?: boolean
     email?: boolean
+    password?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1075,6 +1083,7 @@ export namespace Prisma {
     name?: boolean
     age?: boolean
     email?: boolean
+    password?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1083,6 +1092,7 @@ export namespace Prisma {
     name?: boolean
     age?: boolean
     email?: boolean
+    password?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -1091,10 +1101,11 @@ export namespace Prisma {
     name?: boolean
     age?: boolean
     email?: boolean
+    password?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "age" | "email" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "age" | "email" | "password" | "createdAt", ExtArgs["result"]["user"]>
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
@@ -1104,6 +1115,7 @@ export namespace Prisma {
       name: string
       age: number
       email: string
+      password: string
       createdAt: Date
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -1532,6 +1544,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly age: FieldRef<"User", 'Int'>
     readonly email: FieldRef<"User", 'String'>
+    readonly password: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
   }
     
@@ -1923,6 +1936,7 @@ export namespace Prisma {
     name: 'name',
     age: 'age',
     email: 'email',
+    password: 'password',
     createdAt: 'createdAt'
   };
 
@@ -2017,6 +2031,7 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     age?: IntFilter<"User"> | number
     email?: StringFilter<"User"> | string
+    password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
   }
 
@@ -2025,6 +2040,7 @@ export namespace Prisma {
     name?: SortOrder
     age?: SortOrder
     email?: SortOrder
+    password?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -2036,6 +2052,7 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
     age?: IntFilter<"User"> | number
+    password?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
   }, "id" | "email">
 
@@ -2044,6 +2061,7 @@ export namespace Prisma {
     name?: SortOrder
     age?: SortOrder
     email?: SortOrder
+    password?: SortOrder
     createdAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
@@ -2060,6 +2078,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     age?: IntWithAggregatesFilter<"User"> | number
     email?: StringWithAggregatesFilter<"User"> | string
+    password?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
@@ -2067,6 +2086,7 @@ export namespace Prisma {
     name: string
     age: number
     email: string
+    password: string
     createdAt?: Date | string
   }
 
@@ -2075,6 +2095,7 @@ export namespace Prisma {
     name: string
     age: number
     email: string
+    password: string
     createdAt?: Date | string
   }
 
@@ -2082,6 +2103,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     age?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2090,6 +2112,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     age?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2098,6 +2121,7 @@ export namespace Prisma {
     name: string
     age: number
     email: string
+    password: string
     createdAt?: Date | string
   }
 
@@ -2105,6 +2129,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     age?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2113,6 +2138,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     age?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2158,6 +2184,7 @@ export namespace Prisma {
     name?: SortOrder
     age?: SortOrder
     email?: SortOrder
+    password?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -2171,6 +2198,7 @@ export namespace Prisma {
     name?: SortOrder
     age?: SortOrder
     email?: SortOrder
+    password?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -2179,6 +2207,7 @@ export namespace Prisma {
     name?: SortOrder
     age?: SortOrder
     email?: SortOrder
+    password?: SortOrder
     createdAt?: SortOrder
   }
 

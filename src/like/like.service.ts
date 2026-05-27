@@ -1,7 +1,6 @@
 import {
   Injectable,
   BadRequestException,
-  Inject,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -11,7 +10,6 @@ import { CreateLikeDto } from './dto/create-like.dto.js';
 @Injectable()
 export class LikeService {
   constructor(
-    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 

@@ -1,6 +1,5 @@
 import {
   Injectable,
-  Inject,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -10,7 +9,6 @@ import { CreateMessageDto } from './dto/create-message.dto.js';
 @Injectable()
 export class ChatService {
   constructor(
-    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 

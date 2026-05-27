@@ -1,7 +1,6 @@
 import {
   Injectable,
   BadRequestException,
-  Inject,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -11,7 +10,6 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 @Injectable()
 export class UserService {
   constructor(
-    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
@@ -54,9 +52,10 @@ export class UserService {
   }
 
   async findOne(id: number) {
-    const user = await this.prisma.user.findUnique({
-      where: { id },
-    });
+    const user =
+      await this.prisma.user.findUnique({
+        where: { id },
+      });
 
     if (!user) {
       throw new BadRequestException(

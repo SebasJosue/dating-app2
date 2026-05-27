@@ -1,6 +1,5 @@
 import {
   Injectable,
-  Inject,
   BadRequestException,
 } from '@nestjs/common';
 
@@ -11,7 +10,6 @@ import { CreateMusicDto } from './dto/create-music.dto.js';
 @Injectable()
 export class MusicService {
   constructor(
-    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
@@ -22,7 +20,9 @@ export class MusicService {
       });
     } catch (error: unknown) {
       if (error instanceof Error) {
-        throw new BadRequestException(error.message);
+        throw new BadRequestException(
+          error.message,
+        );
       }
 
       throw new BadRequestException(
@@ -36,9 +36,18 @@ export class MusicService {
   }
 
   async findOne(id: number) {
-    return this.prisma.musicPreference.findUnique({
-      where: { id },
-    });
+    const music =
+      await this.prisma.musicPreference.findUnique({
+        where: { id },
+      });
+
+    if (!music) {
+      throw new BadRequestException(
+        'Preferencia musical no encontrada',
+      );
+    }
+
+    return music;
   }
 
   async update(

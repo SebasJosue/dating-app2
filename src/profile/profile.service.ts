@@ -1,6 +1,5 @@
 import {
   Injectable,
-  Inject,
   BadRequestException,
 } from '@nestjs/common';
 
@@ -11,7 +10,6 @@ import { CreateProfileDto } from './dto/create-profile.dto.js';
 @Injectable()
 export class ProfileService {
   constructor(
-    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
@@ -22,7 +20,9 @@ export class ProfileService {
       });
     } catch (error: unknown) {
       if (error instanceof Error) {
-        throw new BadRequestException(error.message);
+        throw new BadRequestException(
+          error.message,
+        );
       }
 
       throw new BadRequestException(
@@ -36,9 +36,18 @@ export class ProfileService {
   }
 
   async findOne(id: number) {
-    return this.prisma.profileField.findUnique({
-      where: { id },
-    });
+    const profile =
+      await this.prisma.profileField.findUnique({
+        where: { id },
+      });
+
+    if (!profile) {
+      throw new BadRequestException(
+        'Perfil no encontrado',
+      );
+    }
+
+    return profile;
   }
 
   async update(
