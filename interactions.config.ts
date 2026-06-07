@@ -1,10 +1,10 @@
-import "dotenv/config";
-import { defineConfig } from "prisma/config";
+import 'dotenv/config';
+
+import { defineConfig, env } from 'prisma/config';
 
 export default defineConfig({
-  schema: "./interactions.prisma",
-
+  schema: 'prisma/interactions/interactions.prisma',
   datasource: {
-    url: process.env.DATABASE_URL_INTERACTIONS,
+    url: env('DATABASE_URL_INTERACTIONS'),
   },
 });

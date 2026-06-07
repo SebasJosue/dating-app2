@@ -1,10 +1,10 @@
-import "dotenv/config";
-import { defineConfig } from "prisma/config";
+import 'dotenv/config';
+
+import { defineConfig, env } from 'prisma/config';
 
 export default defineConfig({
-  schema: "./music.prisma",
-
+  schema: 'prisma/music/music.prisma',
   datasource: {
-    url: process.env.DATABASE_URL_MUSIC,
+    url: env('DATABASE_URL_MUSIC'),
   },
 });

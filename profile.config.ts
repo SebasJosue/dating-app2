@@ -1,10 +1,10 @@
-import "dotenv/config";
-import { defineConfig } from "prisma/config";
+import 'dotenv/config';
+
+import { defineConfig, env } from 'prisma/config';
 
 export default defineConfig({
-  schema: "./profile.prisma",
-
+  schema: 'prisma/profile/profile.prisma',
   datasource: {
-    url: process.env.DATABASE_URL_PROFILE,
+    url: env('DATABASE_URL_PROFILE'),
   },
 });
