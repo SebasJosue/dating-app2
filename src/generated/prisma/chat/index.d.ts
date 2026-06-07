@@ -881,17 +881,20 @@ export namespace Prisma {
   export type MessageAvgAggregateOutputType = {
     id: number | null
     senderId: number | null
+    receiverId: number | null
   }
 
   export type MessageSumAggregateOutputType = {
     id: number | null
     senderId: number | null
+    receiverId: number | null
   }
 
   export type MessageMinAggregateOutputType = {
     id: number | null
     content: string | null
     senderId: number | null
+    receiverId: number | null
     createdAt: Date | null
   }
 
@@ -899,6 +902,7 @@ export namespace Prisma {
     id: number | null
     content: string | null
     senderId: number | null
+    receiverId: number | null
     createdAt: Date | null
   }
 
@@ -906,6 +910,7 @@ export namespace Prisma {
     id: number
     content: number
     senderId: number
+    receiverId: number
     createdAt: number
     _all: number
   }
@@ -914,17 +919,20 @@ export namespace Prisma {
   export type MessageAvgAggregateInputType = {
     id?: true
     senderId?: true
+    receiverId?: true
   }
 
   export type MessageSumAggregateInputType = {
     id?: true
     senderId?: true
+    receiverId?: true
   }
 
   export type MessageMinAggregateInputType = {
     id?: true
     content?: true
     senderId?: true
+    receiverId?: true
     createdAt?: true
   }
 
@@ -932,6 +940,7 @@ export namespace Prisma {
     id?: true
     content?: true
     senderId?: true
+    receiverId?: true
     createdAt?: true
   }
 
@@ -939,6 +948,7 @@ export namespace Prisma {
     id?: true
     content?: true
     senderId?: true
+    receiverId?: true
     createdAt?: true
     _all?: true
   }
@@ -1033,6 +1043,7 @@ export namespace Prisma {
     id: number
     content: string
     senderId: number
+    receiverId: number
     createdAt: Date
     _count: MessageCountAggregateOutputType | null
     _avg: MessageAvgAggregateOutputType | null
@@ -1059,6 +1070,7 @@ export namespace Prisma {
     id?: boolean
     content?: boolean
     senderId?: boolean
+    receiverId?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["message"]>
 
@@ -1066,6 +1078,7 @@ export namespace Prisma {
     id?: boolean
     content?: boolean
     senderId?: boolean
+    receiverId?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["message"]>
 
@@ -1073,6 +1086,7 @@ export namespace Prisma {
     id?: boolean
     content?: boolean
     senderId?: boolean
+    receiverId?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["message"]>
 
@@ -1080,10 +1094,11 @@ export namespace Prisma {
     id?: boolean
     content?: boolean
     senderId?: boolean
+    receiverId?: boolean
     createdAt?: boolean
   }
 
-  export type MessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "content" | "senderId" | "createdAt", ExtArgs["result"]["message"]>
+  export type MessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "content" | "senderId" | "receiverId" | "createdAt", ExtArgs["result"]["message"]>
 
   export type $MessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Message"
@@ -1092,6 +1107,7 @@ export namespace Prisma {
       id: number
       content: string
       senderId: number
+      receiverId: number
       createdAt: Date
     }, ExtArgs["result"]["message"]>
     composites: {}
@@ -1519,6 +1535,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Message", 'Int'>
     readonly content: FieldRef<"Message", 'String'>
     readonly senderId: FieldRef<"Message", 'Int'>
+    readonly receiverId: FieldRef<"Message", 'Int'>
     readonly createdAt: FieldRef<"Message", 'DateTime'>
   }
     
@@ -1909,6 +1926,7 @@ export namespace Prisma {
     id: 'id',
     content: 'content',
     senderId: 'senderId',
+    receiverId: 'receiverId',
     createdAt: 'createdAt'
   };
 
@@ -2002,6 +2020,7 @@ export namespace Prisma {
     id?: IntFilter<"Message"> | number
     content?: StringFilter<"Message"> | string
     senderId?: IntFilter<"Message"> | number
+    receiverId?: IntFilter<"Message"> | number
     createdAt?: DateTimeFilter<"Message"> | Date | string
   }
 
@@ -2009,6 +2028,7 @@ export namespace Prisma {
     id?: SortOrder
     content?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -2019,6 +2039,7 @@ export namespace Prisma {
     NOT?: MessageWhereInput | MessageWhereInput[]
     content?: StringFilter<"Message"> | string
     senderId?: IntFilter<"Message"> | number
+    receiverId?: IntFilter<"Message"> | number
     createdAt?: DateTimeFilter<"Message"> | Date | string
   }, "id">
 
@@ -2026,6 +2047,7 @@ export namespace Prisma {
     id?: SortOrder
     content?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
     createdAt?: SortOrder
     _count?: MessageCountOrderByAggregateInput
     _avg?: MessageAvgOrderByAggregateInput
@@ -2041,12 +2063,14 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Message"> | number
     content?: StringWithAggregatesFilter<"Message"> | string
     senderId?: IntWithAggregatesFilter<"Message"> | number
+    receiverId?: IntWithAggregatesFilter<"Message"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Message"> | Date | string
   }
 
   export type MessageCreateInput = {
     content: string
     senderId: number
+    receiverId: number
     createdAt?: Date | string
   }
 
@@ -2054,12 +2078,14 @@ export namespace Prisma {
     id?: number
     content: string
     senderId: number
+    receiverId: number
     createdAt?: Date | string
   }
 
   export type MessageUpdateInput = {
     content?: StringFieldUpdateOperationsInput | string
     senderId?: IntFieldUpdateOperationsInput | number
+    receiverId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2067,6 +2093,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     senderId?: IntFieldUpdateOperationsInput | number
+    receiverId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2074,12 +2101,14 @@ export namespace Prisma {
     id?: number
     content: string
     senderId: number
+    receiverId: number
     createdAt?: Date | string
   }
 
   export type MessageUpdateManyMutationInput = {
     content?: StringFieldUpdateOperationsInput | string
     senderId?: IntFieldUpdateOperationsInput | number
+    receiverId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2087,6 +2116,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     senderId?: IntFieldUpdateOperationsInput | number
+    receiverId?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -2131,18 +2161,21 @@ export namespace Prisma {
     id?: SortOrder
     content?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
     createdAt?: SortOrder
   }
 
   export type MessageAvgOrderByAggregateInput = {
     id?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
   }
 
   export type MessageMaxOrderByAggregateInput = {
     id?: SortOrder
     content?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -2150,12 +2183,14 @@ export namespace Prisma {
     id?: SortOrder
     content?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
     createdAt?: SortOrder
   }
 
   export type MessageSumOrderByAggregateInput = {
     id?: SortOrder
     senderId?: SortOrder
+    receiverId?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {

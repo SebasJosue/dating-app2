@@ -124,6 +124,7 @@ exports.Prisma.MessageScalarFieldEnum = {
   id: 'id',
   content: 'content',
   senderId: 'senderId',
+  receiverId: 'receiverId',
   createdAt: 'createdAt'
 };
 

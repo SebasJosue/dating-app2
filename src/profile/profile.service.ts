@@ -1,15 +1,17 @@
 import {
   Injectable,
+  Inject,
   BadRequestException,
+  NotFoundException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
-
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 
 @Injectable()
 export class ProfileService {
   constructor(
+    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
@@ -19,50 +21,68 @@ export class ProfileService {
         data,
       });
     } catch (error: unknown) {
-      if (error instanceof Error) {
-        throw new BadRequestException(
-          error.message,
-        );
-      }
-
-      throw new BadRequestException(
-        'Error al crear perfil',
-      );
+      throw new BadRequestException(this.getErrorMessage(error));
     }
   }
 
   async findAll() {
-    return this.prisma.profileField.findMany();
+    try {
+      return await this.prisma.profileField.findMany({
+        orderBy: {
+          createdAt: 'desc',
+        },
+      });
+    } catch (error: unknown) {
+      throw new BadRequestException(this.getErrorMessage(error));
+    }
   }
 
   async findOne(id: number) {
-    const profile =
-      await this.prisma.profileField.findUnique({
+    try {
+      const profile = await this.prisma.profileField.findUnique({
         where: { id },
       });
 
-    if (!profile) {
-      throw new BadRequestException(
-        'Perfil no encontrado',
-      );
-    }
+      if (!profile) {
+        throw new NotFoundException('Perfil no encontrado');
+      }
 
-    return profile;
+      return profile;
+    } catch (error: unknown) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+
+      throw new BadRequestException(this.getErrorMessage(error));
+    }
   }
 
-  async update(
-    id: number,
-    data: Partial<CreateProfileDto>,
-  ) {
-    return this.prisma.profileField.update({
-      where: { id },
-      data,
-    });
+  async update(id: number, data: Partial<CreateProfileDto>) {
+    try {
+      return await this.prisma.profileField.update({
+        where: { id },
+        data,
+      });
+    } catch (error: unknown) {
+      throw new BadRequestException(this.getErrorMessage(error));
+    }
   }
 
   async remove(id: number) {
-    return this.prisma.profileField.delete({
-      where: { id },
-    });
+    try {
+      return await this.prisma.profileField.delete({
+        where: { id },
+      });
+    } catch (error: unknown) {
+      throw new BadRequestException(this.getErrorMessage(error));
+    }
+  }
+
+  private getErrorMessage(error: unknown): string {
+    if (error instanceof Error) {
+      return error.message;
+    }
+
+    return 'Error al procesar perfil';
   }
 }

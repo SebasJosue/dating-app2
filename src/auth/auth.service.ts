@@ -1,5 +1,6 @@
 import {
   Injectable,
+  Inject,
   BadRequestException,
 } from '@nestjs/common';
 
@@ -11,7 +12,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 @Injectable()
 export class AuthService {
   constructor(
+    @Inject(PrismaService)
     private readonly prisma: PrismaService,
+
+    @Inject(JwtService)
     private readonly jwtService: JwtService,
   ) {}
 
@@ -21,9 +25,10 @@ export class AuthService {
     password: string,
     age: number,
   ) {
-    const existingUser = await this.prisma.user.findUnique({
-      where: { email },
-    });
+    const existingUser =
+      await this.prisma.user.findUnique({
+        where: { email },
+      });
 
     if (existingUser) {
       throw new BadRequestException(
@@ -31,21 +36,24 @@ export class AuthService {
       );
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword =
+      await bcrypt.hash(password, 10);
 
-    const user = await this.prisma.user.create({
-      data: {
-        name,
-        email,
-        password: hashedPassword,
-        age,
-      },
-    });
+    const user =
+      await this.prisma.user.create({
+        data: {
+          name,
+          email,
+          password: hashedPassword,
+          age,
+        },
+      });
 
-    const token = await this.jwtService.signAsync({
-      sub: user.id,
-      email: user.email,
-    });
+    const token =
+      await this.jwtService.signAsync({
+        sub: user.id,
+        email: user.email,
+      });
 
     return {
       token,
@@ -54,9 +62,10 @@ export class AuthService {
   }
 
   async login(email: string, password: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { email },
-    });
+    const user =
+      await this.prisma.user.findUnique({
+        where: { email },
+      });
 
     if (!user) {
       throw new BadRequestException(
@@ -64,10 +73,11 @@ export class AuthService {
       );
     }
 
-    const validPassword = await bcrypt.compare(
-      password,
-      user.password,
-    );
+    const validPassword =
+      await bcrypt.compare(
+        password,
+        user.password,
+      );
 
     if (!validPassword) {
       throw new BadRequestException(
@@ -75,10 +85,11 @@ export class AuthService {
       );
     }
 
-    const token = await this.jwtService.signAsync({
-      sub: user.id,
-      email: user.email,
-    });
+    const token =
+      await this.jwtService.signAsync({
+        sub: user.id,
+        email: user.email,
+      });
 
     return {
       token,

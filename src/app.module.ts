@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+
 import { AppController } from './app.controller.js';
 
 import { PrismaModule } from './prisma/prisma.module.js';
@@ -12,13 +13,13 @@ import { MusicModule } from './music/music.module.js';
 
 @Module({
   imports: [
-    PrismaModule, 
+    PrismaModule,
+    AuthModule,
     UserModule,
     LikeModule,
     MatchModule,
     ChatModule,
     ProfileModule,
-    AuthModule,
     MusicModule,
   ],
   controllers: [AppController],

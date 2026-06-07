@@ -1,6 +1,8 @@
 import {
   Injectable,
+  Inject,
   BadRequestException,
+  NotFoundException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -10,6 +12,7 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 @Injectable()
 export class UserService {
   constructor(
+    @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
@@ -19,66 +22,95 @@ export class UserService {
         data,
       });
     } catch (error: unknown) {
-      if (
-        typeof error === 'object' &&
-        error !== null &&
-        'code' in error
-      ) {
-        const prismaError = error as {
-          code?: string;
-        };
-
-        if (prismaError.code === 'P2002') {
-          throw new BadRequestException(
-            'El email ya existe',
-          );
-        }
-      }
-
-      if (error instanceof Error) {
+      if (this.isPrismaUniqueError(error)) {
         throw new BadRequestException(
-          error.message,
+          'El email ya existe',
         );
       }
 
       throw new BadRequestException(
-        'Error al crear usuario',
+        this.getErrorMessage(error),
       );
     }
   }
 
   async findAll() {
-    return this.prisma.user.findMany();
+    try {
+      return await this.prisma.user.findMany();
+    } catch (error: unknown) {
+      throw new BadRequestException(
+        this.getErrorMessage(error),
+      );
+    }
   }
 
   async findOne(id: number) {
-    const user =
-      await this.prisma.user.findUnique({
-        where: { id },
-      });
+    try {
+      const user =
+        await this.prisma.user.findUnique({
+          where: { id },
+        });
 
-    if (!user) {
+      if (!user) {
+        throw new NotFoundException(
+          'Usuario no encontrado',
+        );
+      }
+
+      return user;
+    } catch (error: unknown) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+
       throw new BadRequestException(
-        'Usuario no encontrado',
+        this.getErrorMessage(error),
       );
     }
-
-    return user;
   }
 
   async update(
     id: number,
     data: Partial<CreateUserDto>,
   ) {
-    return this.prisma.user.update({
-      where: { id },
-      data,
-    });
+    try {
+      return await this.prisma.user.update({
+        where: { id },
+        data,
+      });
+    } catch (error: unknown) {
+      throw new BadRequestException(
+        this.getErrorMessage(error),
+      );
+    }
   }
 
   async remove(id: number) {
-    return this.prisma.user.delete({
-      where: { id },
-    });
+    try {
+      return await this.prisma.user.delete({
+        where: { id },
+      });
+    } catch (error: unknown) {
+      throw new BadRequestException(
+        this.getErrorMessage(error),
+      );
+    }
+  }
+
+  private isPrismaUniqueError(error: unknown): boolean {
+    return (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      (error as { code?: string }).code === 'P2002'
+    );
+  }
+
+  private getErrorMessage(error: unknown): string {
+    if (error instanceof Error) {
+      return error.message;
+    }
+
+    return 'Error al procesar usuario';
   }
 }
